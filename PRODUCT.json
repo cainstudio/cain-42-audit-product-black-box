@@ -1,0 +1,45 @@
+{
+ "id": "black-box",
+ "name": "Black Box (Agent Incident)",
+ "short": "A replayable, signed reconstruction of what the agent actually did.",
+ "tier": "cash-72h",
+ "prices": {
+  "activation": 2500,
+  "standby": 1000
+ },
+ "tat": "72 hours",
+ "deposit_pct": 100,
+ "buyer": "CTO or Head of Security answering a customer, an insurer or counsel after an agent incident.",
+ "trigger": "An agent did something we cannot explain and we have to answer by Friday.",
+ "deliverable": [
+  "Replayable, hash-chained timeline of the incident.",
+  "Authority reconciliation: granted vs. exercised.",
+  "Five-layer fact segregation, so nothing is overstated.",
+  "Redaction-safe bundle that still verifies after redaction."
+ ],
+ "inputs": {
+  "agent": "string",
+  "events": "list of {name, at?, attributes{}, payload?}",
+  "title": "optional string"
+ },
+ "engines": [
+  "keystone/recorder.py",
+  "cain/isolation/provenance_chain.py"
+ ],
+ "honesty": [
+  "We reconstruct what we are given; anything not logged is UNVERIFIED.",
+  "Redaction removes content, never the commitment: the seal still verifies.",
+  "This is evidence for a dispute, not a legal opinion on liability."
+ ],
+ "playbook": [
+  "Hour 0-2: watch public incident signals (status pages, postmortems, HN threads).",
+  "Hour 2-4: one message: $2,500 and a defensible timeline in 72 hours.",
+  "Hour 4-72: reconstruct, seal, deliver.",
+  "At delivery: sell the $1,000/mo standby retainer."
+ ],
+ "outreach": {
+  "subject": "if an agent did something you cannot explain",
+  "body": "Hi {first_name} \u2014 I build the black box for AI agent incidents: a replayable, signed reconstruction of what the agent did, what authority it actually held, and what it could reach. Delivered in 72 hours, redaction-safe, verifiable by your counsel or carrier.\n\n{price} fixed. If there is no incident, ignore this; if there is one, the first thing you need is a timeline you can defend."
+ },
+ "proof": "/proof"
+}
